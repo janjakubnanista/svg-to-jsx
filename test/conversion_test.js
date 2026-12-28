@@ -8,6 +8,12 @@ var svgToJsx = require('../index.js');
 /* global describe, context, it */
 describe('svg-to-jsx', function() {
     context('basic', function() {
+        it('should apply options when returning a promise', function() {
+            return svgToJsx('<svg version="1.1"></svg>', { passProps: true }).then(function(result) {
+                expect(result).to.be('<svg version="1.1" {...this.props}/>');
+            });
+        });
+
         it('should call passed callback function when done', function(done) {
             var input = '<svg version="1.1"><text font-family="Verdana"/></svg>';
 

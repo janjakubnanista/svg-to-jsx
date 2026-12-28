@@ -163,7 +163,7 @@ function buildSVG(object) {
 }
 
 module.exports = function svgToJsx(svg, options, callback) {
-    if (arguments.length === 2) {
+    if (typeof options === 'function') {
         callback = options;
         options = {};
     }
